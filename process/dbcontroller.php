@@ -14,8 +14,7 @@ class dbcontroller
         $this->user = getenv('DB_USER');
         $this->password = getenv('DB_PASSWORD');
         $this->database = getenv('DB_NAME');
-        // Kalau DB_PORT tidak di-set, fallback ke port default MySQL (3306)
-        $this->port = getenv('DB_PORT') ?: 3306;
+        $this->port = getenv('DB_PORT') ;
 
         $this->koneksi = $this->koneksiDB();
         // Cek koneksi untuk debugging
