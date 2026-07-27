@@ -14,14 +14,46 @@ class dbcontroller
         $this->user = getenv('DB_USER');
         $this->password = getenv('DB_PASSWORD');
         $this->database = getenv('DB_NAME');
-        $this->port = getenv('DB_PORT') ;
+        // Kalau DB_PORT tidak di-set, fallback ke port default MySQL (3306)
+        $this->port = getenv('DB_PORT') ?: 3306;
 
-        $this->koneksi = $this->koneksiDB();
-        // Cek koneksi untuk debugging
-        if (mysqli_connect_errno()) {
-            // Dalam lingkungan produksi, ini bisa diganti dengan logging error
-            die("Koneksi database gagal: " . mysqli_connect_error());
+        try {
+            $this->koneksi = $this->koneksiDB();
+
+            if (!$this->koneksi || mysqli_connect_errno()) {
+                $this->tampilkanHalamanMaintenance();
+            }
+        } catch (\Throwable $e) {
+            // Tangkap semua error koneksi (termasuk mysqli_sql_exception
+            // dan DNS resolve failure) supaya tidak muncul fatal error mentah
+            $this->tampilkanHalamanMaintenance();
         }
+    }
+
+    private function tampilkanHalamanMaintenance()
+    {
+        http_response_code(503);
+        echo "<!DOCTYPE html>
+        <html lang='id'>
+        <head>
+            <meta charset='UTF-8'>
+            <title>Sedang Pemeliharaan - Otojadi</title>
+            <style>
+                body { font-family: Arial, sans-serif; background:#0f2f2c; color:#e0f5f2; display:flex; align-items:center; justify-content:center; height:100vh; margin:0; text-align:center; }
+                .box { max-width: 480px; padding: 32px; }
+                h1 { font-size: 22px; margin-bottom: 12px; }
+                p { font-size: 15px; opacity: 0.85; line-height: 1.5; }
+            </style>
+        </head>
+        <body>
+            <div class='box'>
+                <h1>🔧 Sedang Pemeliharaan</h1>
+                <p>Server database kami sedang tidak dapat diakses sementara.<br>
+                Silakan coba lagi dalam beberapa menit.</p>
+            </div>
+        </body>
+        </html>";
+        exit;
     }
 
     public function getLastInsertId()
