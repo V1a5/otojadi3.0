@@ -44,9 +44,9 @@ if (isset($_POST['submitprofile'])) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_FILES['myfile']) && $_FILES['myfile']['error'] === UPLOAD_ERR_OK) {
-        $fileName = $_FILES['myfile']['name']; 
+        $fileName = basename($_FILES['myfile']['name']); 
         $tempPath = $_FILES['myfile']['tmp_name']; 
-        $uploadDir = 'public/images/'; 
+        $uploadDir = __DIR__ . '/../../public/images/'; 
         $destinationPath = $uploadDir . $fileName; 
 
         $sql_update = "UPDATE user SET poto = '$fileName' WHERE id = $user_id";
