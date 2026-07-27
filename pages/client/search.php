@@ -482,49 +482,29 @@ function toggleFavorite(userId, itemId) {
 function addToWorkspace(productId) {
 
     if (!isLoggedIn) {
-
         showLoginPrompt();
-
         return;
-
     }
 
-
-
-    fetch('api/template_actions.php', {
-
+    fetch('../../api/template_actions.php', {
         method: 'POST',
-
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-
         body: 'action=add&product_id=' + productId
-
     })
 
     .then(res => res.json())
-
     .then(data => {
-
         if (data.success) {
-
             alert('Template added to your workspace!');
-
         } else {
-
             alert(data.message || 'Failed to add template');
 
         }
-
     })
-
     .catch(err => {
-
         console.error(err);
-
         alert('Error adding template');
-
     });
-
 }
 
 
