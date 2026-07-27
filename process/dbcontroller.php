@@ -5,14 +5,17 @@ class dbcontroller
     private $user;
     private $password;
     private $database;
+    private $port;
     private $koneksi;
 
     public function __construct()
     {
-        $this->host = $_ENV['DB_HOST'] ?? getenv('DB_HOST') ?? 'localhost';
-        $this->user = $_ENV['DB_USER'] ?? getenv('DB_USER') ?? 'root';
-        $this->password = $_ENV['DB_PASSWORD'] ?? getenv('DB_PASSWORD') ?? '';
-        $this->database = $_ENV['DB_NAME'] ?? getenv('DB_NAME') ?? 'otojadi_db';
+        $this->host = getenv('DB_HOST');
+        $this->user = getenv('DB_USER');
+        $this->password = getenv('DB_PASSWORD');
+        $this->database = getenv('DB_NAME');
+        // Kalau DB_PORT tidak di-set, fallback ke port default MySQL (3306)
+        $this->port = getenv('DB_PORT') ?: 3306;
 
         $this->koneksi = $this->koneksiDB();
         // Cek koneksi untuk debugging
@@ -34,8 +37,35 @@ class dbcontroller
 
     public function koneksiDB()
     {
-        // Menggunakan mysqli_connect yang mengembalikan resource/object
-        $koneksi = mysqli_connect($this->host, $this->user, $this->password, $this->database);
+        // Aiven mewajibkan koneksi SSL. mysqli_connect() biasa akan
+        // "hang" lalu timeout kalau dipakai tanpa SSL ke server yang
+        // mewajibkan SSL, sehingga perlu inisialisasi manual di sini.
+        $koneksi = mysqli_init();
+
+        // Supaya tidak perlu upload file CA certificate terpisah ke server,
+        // matikan verifikasi strict certificate (tetap terenkripsi via SSL,
+        // hanya saja tidak verifikasi identitas certificate secara ketat).
+        mysqli_options($koneksi, MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, false);
+
+        // Aktifkan SSL tanpa file cert/key spesifik (biarkan null semua)
+        mysqli_ssl_set($koneksi, null, null, null, null, null);
+
+        // Connect dengan flag MYSQLI_CLIENT_SSL supaya SSL benar-benar dipakai
+        $connected = mysqli_real_connect(
+            $koneksi,
+            $this->host,
+            $this->user,
+            $this->password,
+            $this->database,
+            (int) $this->port,
+            null,
+            MYSQLI_CLIENT_SSL
+        );
+
+        if (!$connected) {
+            return false;
+        }
+
         return $koneksi;
     }
 
