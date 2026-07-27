@@ -1,0 +1,174 @@
+.form-container {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    margin: 2rem auto;
+    max-width: 1200px;
+    width: 90%;
+}
+.image-preview {
+    max-width: 200px;
+    max-height: 200px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    margin: 10px auto;
+}
+.image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 4px;
+}
+.spec-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+.main-content {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 200px);
+}
+
+.action-btn {
+display: inline-block;
+padding: 8px 12px;
+margin: 2px;
+border-radius: 4px;
+text-decoration: none;
+transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-edit {
+background-color: #28a745;
+color: white;
+}
+
+.btn-edit:hover {
+background-color: #218838;
+color: white;
+}
+
+.btn-delete {
+background-color: #dc3545;
+color: white;
+}
+
+
+.btn-delete:hover {
+background-color: #c82333;
+color: white;
+}
+
+.sb-sidenav-menu{
+    background: #031E27;
+}
+
+.navbar-dark{
+    background: #031E27;
+}
+
+.sb-topnav {
+    background: #031E27 !important;
+}
+
+/* ====== TABEL PREMIUM HIJAU TOSKA OTOJADI ====== */
+
+/* Wrapper datatable */
+#datatablesSimple {
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: white;
+}
+
+/* Header tabel */
+#datatablesSimple thead {
+    background-color: #00A693 !important;
+    color: white !important;
+}
+
+#datatablesSimple thead th {
+    padding: 14px 12px !important;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Border halus */
+#datatablesSimple tbody tr td {
+    padding: 12px 10px !important;
+    border-color: #e0e0e0 !important;
+}
+
+/* Zebra warna lembut */
+#datatablesSimple tbody tr:nth-child(even) {
+    background-color: #f7fffd !important;
+}
+
+/* Hover row */
+#datatablesSimple tbody tr:hover {
+    background-color: #d8f8f4 !important;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* Badge subscription */
+.badge.bg-success {
+    background-color: #00A693 !important;
+}
+
+.badge.bg-secondary {
+    background-color: #7c8a8a !important;
+}
+
+/* Shadow lembut pada kartu tabel */
+.card.mb-4 {
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* Biarkan tabel tetap responsif */
+#datatablesSimple {
+    table-layout: auto !important;
+}
+
+/* Header tidak turun baris */
+#datatablesSimple thead th {
+    white-space: nowrap !important;
+}
+
+/* Isi tabel boleh turun baris biar tidak melebar */
+#datatablesSimple tbody td {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+/* Batasi kolom yang panjang */
+#datatablesSimple th:nth-child(5),
+#datatablesSimple td:nth-child(5) { /* LINK */
+    max-width: 250px !important;
+}
+
+#datatablesSimple th:nth-child(6),
+#datatablesSimple td:nth-child(6) { /* DESCRIPTION */
+    max-width: 300px !important;
+}
+
+#datatablesSimple th:nth-child(4),
+#datatablesSimple td:nth-child(4) { /* GAMBAR */
+    max-width: 150px !important;
+}
+
+/* Kolom lain biarkan alami */
+

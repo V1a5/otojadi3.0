@@ -1,0 +1,88 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e8fdf8; /* teal soft background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    width: 330px;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 10px;
+    color: #00bfa6;
+}
+
+p {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+input[type="email"]:focus {
+    border-color: #00bfa6;
+    box-shadow: 0 0 5px rgba(0, 191, 166, 0.4);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #00bfa6; /* teal */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #009e87; /* darker teal */
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.error {
+    color: red;
+}
+
+.success {
+    color: #00bfa6;
+}
+
+/* link kembali login */
+.back-login {
+    margin-top: 15px;
+    display: block;
+    font-size: 14px;
+    color: #00bfa6;
+    text-decoration: none;
+}
+
+.back-login:hover {
+    text-decoration: underline;
+}

@@ -1,0 +1,273 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+@font-face {
+    font-family: Nunito;
+    src: url(../public/Nunito-SemiBold.ttf);
+}
+
+@font-face {
+    font-family: Nunito-Bold;
+    src: url(../public/Nunito-ExtraBold.ttf);
+}
+
+@font-face {
+    font-family: Plus Jakarta Sans;
+    src: url(../public/PlusJakartaSans-VariableFont_wght.ttf);
+}
+
+@font-face {
+    font-family: Plus Jakarta Sans Bold;
+    src: url(../public/PlusJakartaSans-VariableFont_wght.ttf);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* background:  linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.737)),url(../public/images/Background.jpg) no-repeat; */
+    background:  #1e6d74;
+    background-position: center;
+    margin: auto;
+    max-width: 1600px;
+}
+
+.body-register {
+    background:  #1e6d74;
+    background-position: center;
+}
+
+.header {
+    display: flex;
+    width: 100%;
+    height: 84px;
+    background-color: #1E4965;
+    backdrop-filter: blur(5px);
+    position: absolute;
+    top: 0;
+    box-shadow: 0 0 30px rgba(20, 20, 20, 0.5);
+    align-items: center;
+    justify-content: end;
+    padding: 20px 50px;
+}
+
+.btn-popup {
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 20px;
+    padding: 10px 25px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    border: #ffffff solid 2px;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    width: 85%;
+    /* margin-top: 70px; */
+}
+
+.image-placeholder img {
+    width: 400px;
+    margin-right: 60px;
+    
+}
+
+h1 {
+    font-weight: bolder;
+    text-align: center;
+    font-family: Nunito-Bold;
+    font-size: 100px;
+    color: #ffffff;
+    padding-bottom: 30px;
+    text-shadow: #ffffff;
+}
+
+.form-container {
+    padding: 20px;
+    border-radius: 15px;
+    border-color: #fff;
+    border-width: 1px;
+    width: 510px;
+    height: 550px;
+    /* background-color: #0c4e54; */
+    color: white;
+    font-size: 18px;
+    /* padding: 30px; */
+    /* border-radius: 10px; */
+    text-align: left;
+    
+}
+
+.form-container h2 {
+    font-size: 70px;
+    margin: 15px 0px 15px 0px;
+    letter-spacing: -1px;
+    /* font-weight: bold; */
+    font-family: 'Plus Jakarta Sans';
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.login {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 15px 10px 45px;
+    border: none;
+    background-color: #0D635D;
+    border-radius: 15px;
+    outline: none;
+    height: 55px;
+    font-size: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+
+.input-group-captcha input {
+    
+    
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.captcha-submit {
+    display: flex;
+    gap: 10px;
+}
+
+.input-group-captcha {
+    position: relative;
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 16.5px;
+    font-size: 18px;
+    color: #46D2C4;
+}
+
+.input-group input::placeholder {
+    color: #46D2C4;
+}
+
+.input-group input:focus {
+    outline: none;
+    color: #fff;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0D635D;
+    color: #fff;
+}
+
+.login-button {
+    background-color: #46D2C4;
+    color: #0D635D;
+}
+
+.register-button {
+    background-color: #46D2C4;
+    color: #0D635D;
+}
+
+.form-container a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.register-login a {
+    color: #46D2C4;
+    transition: 0.3s;
+}
+
+.register-login a:hover {
+    color: #fff;
+    transition: 0.3s;
+}
+
+.google-login {
+    margin-top: 20px;
+}
+
+.google-button {
+    width: 100%;
+    gap: 5px;
+    padding: 10px;
+    background-color: #ffffff;
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.google-button i {
+    margin-right: 5px;
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.separator hr {
+    flex: 1;
+    border: none;
+    border-top: 2px solid #ffffff;
+}
+
+.separator span {
+    margin: 0 10px;
+    color: #ffffff;
+}
+
+.notification {
+    color: rgb(242, 134, 134);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.notification span{
+    color: #46D2C4;
+    font-weight: bold;
+    margin-top: 10px;
+}

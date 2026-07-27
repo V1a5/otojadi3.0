@@ -1,0 +1,15 @@
+# Environment variables (jangan pernah di-push, isinya credential sensitif)
+.env
+.env.local
+
+# Dependency folder (di-install ulang otomatis lewat Composer saat build)
+vendor/
+
+# File sistem/OS
+.DS_Store
+Thumbs.db
+
+# Log & cache
+*.log
+
+*.sql

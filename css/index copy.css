@@ -1,0 +1,749 @@
+/* Warna utama OtoJadi */
+:root {
+  --hijau: #00b896;
+  --hijau-muda: #26d1ac;
+  --abu: #555;
+  --hijau-toska: #00A693;
+  --putih: #ffffff;
+  --bg: #f5f6fa;
+  --hitam: #000000;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--hijau-toska);
+  padding: 10px 40px;
+  color: var(--putih);
+  box-shadow: 0 3px 6px var(--shadow);
+}
+
+/* NAVBAR PROFILE DROPDOWN FIX */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 28px; /* FIXED: from 28x to 28px */
+}
+
+nav ul li {
+    list-style: none;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* icon & text */
+    padding: 6px;
+    border-radius: 10%; /* bentuk jadi lingkaran */
+    width: 118px;
+    height: 38px;
+    justify-content: center;
+    transition: 0.3s ease-in-out;
+}
+
+/* Hover lingkaran */
+nav ul li a:hover {
+    background-color: rgba(255,255,255,0.22);
+    transform: translateY(-2px) scale(1.0);
+}
+
+/* Dropdown Position */
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    cursor: pointer;
+}
+
+/* Dropdown List */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background-color: #ffffff;
+    min-width: 150px;
+    padding: 6px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.20);
+    z-index: 1000;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    display: block;
+    padding: 10px 18px;
+    font-size: 14px;
+    color: #333;
+    width: 100%;
+    transition: 0.25s;
+}
+
+.dropdown-item:hover {
+    background-color: #00A693;
+    color: #fff;
+}
+
+
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  height: 45px;
+}
+
+.nav-left h1 {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: var(--putih);
+}
+
+.menu {
+  display: flex;
+  gap: 25px;
+}
+
+.menu a {
+  color: var(--putih);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: var(--hitam);
+}
+
+.nav-right a {
+  color: var(--putih);
+  text-decoration: none;
+  font-size: 1.6em;
+  transition: color 0.3s;
+}
+
+.nav-right a:hover {
+  color: var(--hitam);
+}
+
+/* Search Bar */
+.search-bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 40px;
+  position: relative;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 10px 45px 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: var(--putih);
+  font-size: 14px;
+  box-shadow: 0 2px 6px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.search-bar button {
+  position: absolute;
+  right: 10px;
+  background: var(--hijau);
+  border: none;
+  color: var(--putih);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.search-bar button:hover {
+  background-color: var(--hijau-muda);
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+  .search-bar {
+    max-width: 400px;
+    margin: 10px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search-bar {
+    order: 3;
+    width: 90%;
+    margin-top: 10px;
+  }
+
+  .menu {
+    order: 2;
+  }
+}
+
+/* Announcement Bar */
+.announcement {
+  background-color: var(--hijau);
+  color: var(--putih);
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 500;
+}
+
+.announcement a {
+  color: var(--putih);
+  font-weight: 600;
+  margin-left: 5px;
+
+}
+
+.subscribe-btn {
+  text-decoration: none;
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.3s ease; 
+  display: inline-block;
+}
+
+.subscribe-btn:hover {
+  transform: scale(1.1);     
+  text-shadow: 0px 2px 5px rgba(0,0,0,0.4);
+  color: #ffcc00;
+  font-weight: bold;        
+}
+
+/* Hero Section */
+.hero {
+  background-color: var(--bg);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.hero h1 {
+  font-size: 2.2em;
+  color: var(--abu-gelap);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: var(--abu);
+  font-size: 1.1em;
+}
+
+/* Categories */
+.categories {
+  padding: 40px 80px;
+  background-color: var(--putih);
+}
+
+.categories h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--abu-gelap);
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.category-card {
+  color: inherit; 
+  text-decoration: none;
+  background-color: var(--bg);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 10px var(--shadow);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  text-decoration: none;
+  transform: translateY(-6px);
+  background-color: var(--hijau);
+  color: var(--putih);
+}
+
+.category-card i {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+}
+
+.category-card i,
+.category-card p {
+  color: #000000ff;
+}
+
+.category-card:hover i,
+.category-card:hover p {
+  color: var(--putih);
+}
+
+/* Top Picks */
+.top-picks {
+  background-color: var(--bg);
+  padding: 60px 80px;
+}
+
+.top-picks h2 {
+  text-align: center;
+  color: var(--abu-gelap);
+  margin-bottom: 40px;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background-color: var(--putih);
+  border-radius: 15px;
+  box-shadow: 0 4px 10px var(--shadow);
+  padding: 20px;
+  position: relative;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 450px;
+}
+
+.card-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px var(--shadow);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--hijau-toska);
+  margin-bottom: 15px;
+}
+
+.card button {
+  background-color: var(--hijau);
+  border: none;
+  color: var(--putih);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.card button:hover {
+  background-color: var(--hijau-muda);
+}
+
+/* favorite Icon */
+.favorite {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background-color: var(--putih);
+  border-radius: 50%;
+  padding: 6px;
+  box-shadow: 0 2px 5px var(--shadow);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Footer */
+footer {
+  background-color: var(--hijau-toska);
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .search-bar {
+    width: 90%;
+    order: 3;
+  }
+}
+/* ===== FOOTER OTOJADI ===== */
+.footer-otojadi {
+  background-color: #00A693; /* warna disamakan dengan gambar (abu toska muda) */
+  padding: 15px 40px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #ffffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-links a {
+  color: #ffffffff;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #00675b; /* hijau tua lembut */
+}
+
+.footer-links span {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+/* Sosial media */
+.footer-social {
+  display: flex;
+  gap:8px;
+  margin-left: 10px;
+  
+}
+
+.footer-social a {
+  color: #fff;         /* Ubah warna ikon jadi putih */
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.footer-social a:hover {
+  color: #00675b;
+}
+
+/* Copyright text */
+.footer-copy {
+  text-align: left;
+  font-size: 12.5px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 8px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .footer-copy {
+    text-align: center;
+  }
+}
+
+/* ===== TOP CATEGORY (VERTIKAL) ===== */
+.top-category {
+  padding: 60px 80px;
+  background-color: var(--bg);
+  text-align: center;
+}
+
+.top-category h2 {
+  color: var(--abu-gelap);
+  margin-bottom: 10px;
+}
+
+.top-category .subtitle {
+  color: var(--abu);
+  margin-bottom: 40px;
+  font-size: 1em;
+}
+
+/* Membuat card tampil vertikal */
+.nomination-grid {
+  display: flex;
+  flex-direction: column; /* urutan ke bawah */
+  align-items: center;    /* posisi di tengah */
+  gap: 30px;              /* jarak antar card */
+}
+
+/* Style kartu disamakan dengan Top Picks */
+.nomination-card {
+  background-color: var(--putih);
+  border-radius: 15px;
+  box-shadow: 0 4px 10px var(--shadow);
+  width: 100%;
+  max-width: 400px; /* biar tidak terlalu lebar */
+  padding: 30px 25px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nomination-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px var(--shadow);
+}
+
+.nomination-card i {
+  width: 36px;
+  height: 36px;
+  color: var(--hijau-toska);
+  margin-bottom: 10px;
+}
+
+.nomination-card h3 {
+  color: var(--hijau-toska);
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+.nomination-card p {
+  color: var(--abu);
+  font-size: 0.95em;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.nomination-card button {
+  background-color: var(--hijau);
+  border: none;
+  color: var(--putih);
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+.nomination-card button:hover {
+  background-color: var(--hijau-muda);
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+  .nomination-card {
+    max-width: 90%;
+  }
+}
+
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background-color: #3C8CA5;
+    min-width: 105px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1000;
+    border-radius: 4px;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    color: #333;
+    padding: 8px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.3s;
+}
+
+.nav-item.dropdown li:hover {
+    background-color: #cdcdcd;
+    color: #333;
+}
+
+.nav-item.dropdown li{
+    background-color: 3C8CA5;
+    color: #333;
+    border-radius: 5px;
+    border: solid 1px #3C8CA5;
+    cursor: pointer;
+}
+
+/* popo up */
+.popup-2 {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left:0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.popup-content {
+    background: linear-gradient(180deg, #052a36 14.42%, #083747 35.58%, #1a566a 75.96%, #1f6373 83.02%, #24727e 88.38%, #2a848c 94.17%, #349f9f);
+    padding: 20px;
+    border: 2px solid #4fffed;
+    border-radius: 15px;
+    position: relative;
+    text-align: center;
+}
+
+.popup-content h3{
+  color:white;
+}
+
+.popup-content p{
+    color: #4fffed;
+    padding-top: 8px;
+}
+
+.popup-wrapper {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* == Popup Box == */
+.popup-box {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup-box h2 {
+    color: #00A693;
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #00A693;
+    padding-bottom: 10px;
+}
+
+.popup-box p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.popup-box h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #00A693;
+    font-size: 18px;
+}
+
+/* Tombol */
+.close-btn, .open-btn {
+    background: #00A693;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 20px;
+}
+.close-btn:hover, .open-btn:hover {
+    background: #2a6b7a;
+    transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:scale(0.9); }
+    to   { opacity:1; transform:scale(1);  }
+}
+
+.cart button,
+.details button {
+    text-align: center;
+    border-radius: 10px;
+    background: #1E4965;
+    /* border-color: #144D48; */
+    color: white;
+    margin-top: 8px;
+    padding: 8px 16px;
+    height: 36px;
+    border: 2px solid #ffffff;
+}
+
+.cart button:hover,
+.details button:hover {
+    background-color: #5FA8D3;
+    cursor: pointer;
+}
